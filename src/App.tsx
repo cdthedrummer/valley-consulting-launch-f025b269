@@ -6,7 +6,6 @@ import { AuthProvider } from "@/contexts/AuthContext";
 
 import ClubhouseNavbar from "./components/ClubhouseNavbar";
 import Footer from "./components/Footer";
-import ClubhouseHome from "./pages/ClubhouseHome";
 import ScrollToTop from "./components/ScrollToTop";
 import BackToTopButton from "./components/BackToTopButton";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -29,6 +28,12 @@ const Auth = lazy(() => import("./pages/Auth"));
 
 // AI Dashboard (protected, hidden from main nav)
 const AIDashboard = lazy(() => import("./pages/AIDashboard"));
+
+// A client-side home navigation must load the standalone homepage document.
+function Homepage() {
+  React.useEffect(() => window.location.reload(), []);
+  return null;
+}
 
 function App() {
   return (
@@ -55,7 +60,7 @@ function App() {
                 }>
                   <Routes>
                     {/* Core pages */}
-                    <Route path="/" element={<ClubhouseHome />} />
+                    <Route path="/" element={<Homepage />} />
                     <Route path="/work" element={<Work />} />
                     <Route path="/services" element={<Services />} />
                     <Route path="/approach" element={<Approach />} />

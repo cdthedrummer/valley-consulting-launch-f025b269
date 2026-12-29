@@ -1,77 +1,526 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HVCG | AI Transformation, Built — Not Bolted On</title>
-    <meta name="description" content="HVCG helps mid-market and enterprise organizations turn AI into operating reality — building prioritization frameworks, custom tools, agents, and transformation roadmaps that move work, cost, and capacity." />
-    <meta name="author" content="Hudson Valley Consulting Group" />
-    <meta name="keywords" content="AI transformation, operating model, AI prioritization, workflow automation, agentic AI, executive dashboards, measurement, data governance" />
-    
-    <!-- Fonts - Optimized for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- Preload LCP image -->
-    <link rel="preload" as="image" href="/lovable-uploads/b7d94ba4-5862-4c25-9c45-f6d145f059ad.png" fetchpriority="high">
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://hudsonvalleycg.com" />
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://hudsonvalleycg.com/" />
-    <meta property="og:title" content="HVCG | AI Transformation, Built — Not Bolted On" />
-    <meta property="og:description" content="HVCG builds the prioritization frameworks, custom tools, agents, and transformation roadmaps that turn AI into operating reality for enterprise organizations." />
-    <meta property="og:image" content="https://hudsonvalleycg.com/lovable-uploads/da252d5c-59e9-44e2-a866-09f08e917fa9.jpg" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@hudsonvalleycg" />
-    <meta name="twitter:title" content="HVCG | AI Transformation, Built — Not Bolted On" />
-    <meta name="twitter:description" content="HVCG builds the frameworks, tools, and agents that turn AI into operating reality for enterprise organizations." />
-    <meta name="twitter:image" content="https://hudsonvalleycg.com/lovable-uploads/da252d5c-59e9-44e2-a866-09f08e917fa9.jpg" />
-    
-    <!-- Google Analytics (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-E1THH46C9S"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-E1THH46C9S');
-    </script>
-    
-    <!-- Google Ads (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17789643261"></script>
-    <script>
-      gtag('config', 'AW-17789643261');
-    </script>
-    
-    <!-- Event snippet for Submit lead form conversion -->
-    <script>
-    function gtag_report_conversion(url) {
-      var callback = function () {
-        if (typeof(url) != 'undefined') {
-          window.location = url;
-        }
-      };
-      gtag('event', 'conversion', {
-          'send_to': 'AW-17789643261/PHBwCMes6c4bEP3T4aJC',
-          'event_callback': callback
-      });
-      return false;
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f4ec">
+  <title>Hudson Valley Consulting Group | Business &amp; Technology Consulting</title>
+  <meta name="description" content="HVCG helps teams manage accounts, contracts and partners, improve workflows, put AI and automation to work, and train people to use new tools.">
+  <link rel="canonical" href="https://hudsonvalleycg.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hudsonvalleycg.com/">
+  <meta property="og:title" content="Hudson Valley Consulting Group | Business &amp; Technology Consulting">
+  <meta property="og:description" content="HVCG helps teams manage accounts, contracts and partners, improve workflows, put AI and automation to work, and train people to use new tools.">
+  <meta property="og:image" content="https://hudsonvalleycg.com/recomposed/home.jpg">
+  <meta property="og:image:alt" content="Work, Recomposed. A weekly report layered over a printout and a note to check the dates.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@hudsonvalleycg">
+  <meta name="twitter:title" content="Hudson Valley Consulting Group | Business &amp; Technology Consulting">
+  <meta name="twitter:description" content="HVCG helps teams manage accounts, contracts and partners, improve workflows, put AI and automation to work, and train people to use new tools.">
+  <meta name="twitter:image" content="https://hudsonvalleycg.com/recomposed/home.jpg">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Hudson Valley Consulting Group",
+      "alternateName": "HVCG",
+      "url": "https://hudsonvalleycg.com/",
+      "email": "contact@hvcg.us",
+      "description": "HVCG helps teams manage accounts, contracts and partners, improve workflows, put AI and automation to work, and train people to use new tools."
     }
-    </script>
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/favicon.png" />
-  </head>
+  </script>
+  <link id="home-style" rel="stylesheet" href="/recomposed/work.css">
+  <script>
+    // The Vite dev server can resolve directory URLs through its SPA fallback.
+    if (['/recomposed', '/recomposed/'].includes(location.pathname)) {
+      history.replaceState(null, '', '/' + location.search + location.hash);
+    }
+    // Vite also serves this document for React Router deep links.
+    if (!['/', '/index.html'].includes(location.pathname)) {
+      document.documentElement.classList.add('app-route');
+      document.getElementById('home-style').remove();
+      const fonts = document.createElement('link');
+      fonts.rel = 'stylesheet';
+      fonts.href = 'https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&display=swap';
+      document.head.append(fonts);
+      // Let the existing pages supply their own metadata through Helmet.
+      document.querySelectorAll('link[rel="canonical"],meta[name="description"],meta[property^="og:"],meta[name^="twitter:"]').forEach(tag => tag.remove());
+    }
+  </script>
+  <style>.app-route #homepage { display:none }</style>
+  <!-- Google Analytics (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-E1THH46C9S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-E1THH46C9S');
+  </script>
 
-  <body>
-    <div id="root"></div>
-    <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
-    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+  <!-- Google Ads (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17789643261"></script>
+  <script>
+    gtag('config', 'AW-17789643261');
+  </script>
+
+  <!-- Event snippet for Submit lead form conversion -->
+  <script>
+  function gtag_report_conversion(url) {
+    var callback = function () {
+      if (typeof(url) != 'undefined') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'conversion', {
+        'send_to': 'AW-17789643261/PHBwCMes6c4bEP3T4aJC',
+        'event_callback': callback
+    });
+    return false;
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/favicon.png" />
+</head>
+<body id="top">
+<div id="root">
+<div id="homepage">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="mark" viewBox="0 0 46 42">
+        <path fill="currentColor" d="M0 11 27 1l19 7-27 10zM0 22l11-4 8 3 16-6 11 4-27 10zM0 33l11-4 8 3 16-6 11 4-27 10z"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <linearGradient id="steel">
+        <stop stop-color="#726f64"/><stop offset=".25" stop-color="#e4e4dd"/><stop offset=".5" stop-color="#848882"/><stop offset=".72" stop-color="#f6f6ef"/><stop offset="1" stop-color="#666358"/>
+      </linearGradient>
+      <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse">
+        <path d="M19 0H0v19" fill="none" stroke="#739aab" stroke-width="1"/>
+      </pattern>
+      <pattern id="lines" width="345" height="23" patternUnits="userSpaceOnUse">
+        <path stroke="#8c988e" d="M0 .5h345M118 0v23m57 0V0m57 0v23m57 0V0"/>
+      </pattern>
+      <pattern id="stripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="3" height="8" fill="currentColor"/>
+      </pattern>
+    </defs>
+  </svg>
+  <a class="skip" href="#collection">Skip to the collection</a>
+  <header>
+    <a class="brand" href="#top" aria-label="Hudson Valley Consulting Group home">
+      <svg aria-hidden="true"><use href="#mark"/></svg>HVCG
+      <span>Hudson Valley<br>Consulting Group</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#collection">Collection</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="journey" aria-label="Work, recomposed">
+      <div class="stage">
+        <div class="opening">
+          <p class="kicker">Business &amp; technology consulting</p>
+          <h1>Work,<br><em>Recomposed<span>.</span></em></h1>
+          <p class="intro">We help teams manage accounts, review contracts and choose partners. We also simplify workflows, automate routine tasks and teach people to use AI.</p>
+          <a class="explore" href="#unfold">See how it works <svg aria-hidden="true" class="arrow"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="story">
+          <section id="unfold" tabindex="-1">
+            <p class="kicker">Illustrative report &nbsp; / &nbsp; Workflow</p>
+            <h2>Pull the work <em>apart.</em></h2>
+            <p class="intro">Every Monday, an analyst chases down an email, a dashboard export and a manager’s notes in chat. This week, the dates don’t match.</p>
+          </section>
+          <section>
+            <p class="kicker">Illustrative report &nbsp; / &nbsp; Team walkthrough</p>
+            <h2>Decide what <em>should change.</em></h2>
+            <p class="intro">The team walks us through a Monday. We map each handoff and show them which checks they repeat and which decisions need their judgment.</p>
+          </section>
+          <section>
+            <p class="kicker">Illustrative report &nbsp; / &nbsp; Automation</p>
+            <h2>Automate <em>the routines.</em></h2>
+            <p class="intro">A scheduled job pulls data into one database and flags mismatched dates. AI drafts a summary. The analyst checks each claim before a manager signs off.</p>
+          </section>
+          <section>
+            <p class="kicker">Illustrative report &nbsp; / &nbsp; Evaluation</p>
+            <h2>Prove <em>the value.</em></h2>
+            <p class="intro">We test each step. Where does automation save time? Where does AI add rework? We use the evidence to recommend what to buy, build or change.</p>
+          </section>
+          <section>
+            <span id="scale" aria-hidden="true"></span>
+            <p class="kicker">Illustrative report &nbsp; / &nbsp; Launch</p>
+            <h2>Scale to <em>the masses.</em></h2>
+            <p class="intro">We launch it like a campaign. A live demo gets people curious. In hands-on labs, teams learn to catch errors and check AI drafts themselves.</p>
+            <a href="#weekly-report" class="read">Read the example <svg aria-hidden="true" class="arrow"><use href="#arrow"/></svg></a>
+          </section>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="report">
+            <div class="sheet folder">
+              <svg viewBox="0 0 400 470">
+                <path fill="#204e40" d="M0 8q0-8 8-8h126q5 0 9 6l15 21q3 4 9 4h225q8 0 8 8v431H0z"/>
+                <text x="17" y="21" fill="#f3edcf" class="micro">01 / MARKETING</text>
+                <path d="M8 450H390M8 457H390" stroke="#153328"/>
+                <circle cx="20" cy="97" r="7" fill="#b49961"/><circle cx="20" cy="97" r="4" fill="#1a2a25"/>
+              </svg>
+            </div>
+            <div class="sheet data">
+              <svg viewBox="0 0 360 431">
+                <text x="18" y="30" class="micro">A / EMAIL ATTACHMENT</text>
+                <path stroke="currentColor" d="M18 42h325"/>
+                <rect x="10" y="53" width="345" height="368" fill="url(#lines)"/>
+                <g class="figures" text-anchor="end">
+                  <text x="337" y="69">CTR</text><text x="337" y="92">2.4%</text><text x="337" y="115">3.1%</text>
+                  <text x="337" y="138">2.8%</text><text x="337" y="161">1.7%</text><text x="337" y="184">2.2%</text>
+                  <text x="337" y="207">3.5%</text><text x="337" y="230">4.1%</text>
+                  <text x="278" y="69">VIEWS</text><text x="278" y="92">1,208</text><text x="278" y="115">1,492</text>
+                  <text x="278" y="138">1,358</text><text x="278" y="161">1,005</text><text x="278" y="184">1,248</text>
+                  <text x="278" y="207">1,452</text><text x="278" y="230">1,625</text>
+                </g>
+                <path d="M20 340h116m-116 13h78m-78 12h92m-92 13h140" stroke="#919b95" stroke-width="3"/>
+                <g class="period">
+                  <rect x="18" y="55" width="227" height="56" fill="#f5d18b"/>
+                  <text x="31" y="93">Mon – Sun</text>
+                </g>
+              </svg>
+            </div>
+            <div class="sheet chart">
+              <svg viewBox="0 0 360 420">
+                <rect width="360" height="420" fill="url(#grid)"/>
+                <text x="19" y="31" class="micro">B / DASHBOARD EXPORT</text>
+                <path d="M0 270 58 200 92 215 132 155 192 160 232 100 278 126 320 78 360 62" fill="none" stroke="#386488" stroke-width="3"/>
+                <path d="M0 320 140 170 188 205 259 160 280 180 360 106" fill="none" stroke="#386488" stroke-dasharray="5 4" stroke-width="1.8"/>
+                <g fill="#386488"><circle cx="278" cy="126" r="5"/><circle cx="320" cy="78" r="5"/></g>
+                <path d="M271 44h66m-66 8h42" stroke="#678695" stroke-width="2"/>
+                <g class="period">
+                  <rect x="26" y="55" width="275" height="56" fill="#f5d18b"/>
+                  <text x="39" y="93">Mon – Today</text>
+                  <g class="corrected">
+                    <rect x="26" y="55" width="275" height="56" fill="#c8e5cd"/>
+                    <text x="39" y="93">Mon – Sun</text>
+                    <path d="M240 80l14 14 28-31" stroke="currentColor" stroke-width="5" fill="none"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div class="sheet page">
+              <svg viewBox="0 0 360 448">
+                <g fill="currentColor">
+                  <text x="26" y="35" class="micro">HVCG  /  WORKING FILES</text>
+                  <use href="#mark" width="28" height="26" x="308" y="16"/>
+                  <path d="M26 48h308M26 127h308M26 324h308M26 404h308" stroke="currentColor"/>
+                  <text x="24" y="100" class="serif" font-size="46" letter-spacing="-2.3">Weekly Report</text>
+                  <text x="27" y="151" class="micro">CAMPAIGN OVERVIEW</text>
+                  <text x="334" y="151" text-anchor="end" class="micro">WK  24</text>
+                  <path d="M26 175h308m-308 32h308m-308 32h308m-308 32h308" stroke="#cad1c9" stroke-dasharray="3 2"/>
+                  <path d="M26 294h308" stroke="#687d71"/>
+                  <path d="M33 294v-45h21v45m9 0v-74h21v74m9 0v-53h21v53m9 0v-92h21v92m9 0v-72h21v72m9 0v-100h21v100m9 0v-60h21v60m9 0v-81h21v81m9 0V180h21v114m9 0v-96h21v96" fill="#25604c"/>
+                  <text x="38 44 68 74 98 104 128 134 158 164 188 194 218 224 248 254 278 284 308 314" y="310" class="figures">15161718192021222324</text>
+                  <text x="26" y="347" class="micro">NOTES</text>
+                  <path d="M26 361h201M26 371h174M26 381h197" stroke="#bac0b7" stroke-width="4"/>
+                  <text x="26" y="427" class="micro">DRAFT   /   INTERNAL REVIEW</text>
+                  <text x="334" y="427" text-anchor="end" class="micro">01</text>
+                </g>
+                <g class="review" transform="translate(28 343) rotate(-4)">
+                  <rect width="157" height="47" rx="3" fill="#fbfaf3" stroke="currentColor" stroke-width="2"/>
+                  <text x="10" y="21" font-size="17" font-weight="bold">REVIEWED</text>
+                  <text x="11" y="36" class="micro">BY ANALYST</text>
+                  <path d="M113 20l11 12 22-24" fill="none" stroke="currentColor" stroke-width="4"/>
+                </g>
+                <path d="M287 230C252 211 262 153 310 165S352 242 299 235C256 230 251 173 294 165" fill="none" stroke="#cd4a27" stroke-width="2.7" stroke-linecap="round"/>
+              </svg>
+              <svg class="clip" viewBox="0 0 44 110">
+                <path d="M4 42V23a17 17 0 0 1 34 0v61a12 12 0 0 1-24 0V29a6 6 0 0 1 12 0v45" fill="none" stroke="url(#steel)" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="sheet note">
+              <svg viewBox="0 0 190 170">
+                <g fill="none" stroke="#212d26" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-9 95 85)">
+                  <!-- Hand-lettered "Check dates!" -->
+                  <path d="M62 39c11-29-36 3-28 25 5 11 22-3 31-16m10-17-12 36q21-34 12-2 4 1 12-8c19-6 8-19 1-7s-1 22 15 5m14-9c-6-8-18 13-12 16q6 4 18-9m12-27-14 38 5-12 15-10-14 11q6 12 15 7"/>
+                  <path d="M54 93c-7-12-26 15-16 16q8 1 27-39l-14 40q5 2 14-11c16-27-11 19 3 9l15-20q-15 38 10 6m9-20q-23 58 3 26M87 89l25-4m-6 14c24-9 5-20 0-1s13 8 23-4m14-8q-19 0-8 11t-10 11m36-38-10 26m-3 9 1-2"/>
+                  <path d="M32 127q68-11 123-7m-83 10q43-6 64-4" stroke-width="2"/>
+                  <path class="review" d="M129 48l15 18 37-48" stroke="#176042" stroke-width="6"/>
+                </g>
+              </svg>
+            </div>
+            <div class="dashboard-sketch">
+              <svg viewBox="0 0 400 282">
+                <rect x="18" y="18" width="364" height="246" rx="6" fill="#fffdf5" stroke="currentColor" stroke-width="2"/>
+                <path d="M18 51h364" stroke="currentColor"/>
+                <g fill="currentColor">
+                  <circle cx="36" cy="35" r="4"/><circle cx="50" cy="35" r="4"/><circle cx="64" cy="35" r="4"/>
+                  <text class="micro" x="365" y="39" text-anchor="end">WORKFLOW / EVALUATION</text>
+                  <text class="serif" font-size="28" x="34" y="89">Automation potential</text>
+                  <g font-family="monospace" font-size="18">
+                    <text x="35" y="137">Import</text><text x="35" y="181">Draft</text><text x="35" y="225">Sign off</text>
+                  </g>
+                  <path stroke="#25604c" stroke-width="19" d="M132 131h180"/>
+                  <path stroke="#55759d" stroke-width="19" d="M132 175h86"/>
+                  <path stroke="#cf774b" stroke-width="19" d="M132 219h4"/>
+                  <path d="M120 105v139" stroke="currentColor"/>
+                  <path d="M128 235c-34-6-6-42 17-31 25 8 8 38-16 33" fill="none" stroke="#bf4e2e" stroke-width="3" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+            <div class="handout first-copy">
+              <strong>01 / Preview</strong>
+              <span>Live demo</span>
+              <svg viewBox="0 0 200 128">
+                <path d="M0 28h200M0 68h200M0 108h200" stroke="currentColor" opacity=".3"/>
+                <path d="M0 92l39-41 28 15 35-26 35 12 57-45" stroke="currentColor" fill="none" stroke-width="5"/>
+              </svg>
+            </div>
+            <div class="handout second-copy">
+              <strong>02 / Practice</strong>
+              <span>Team lab</span>
+              <svg viewBox="0 0 200 128">
+                <path d="M0 28h200M0 68h200M0 108h200" stroke="currentColor" opacity=".3"/>
+                <path d="M12 108V51m32 57V20m32 88V65m32 43V14m32 94V47m32 61V8" stroke="currentColor" stroke-width="20"/>
+              </svg>
+            </div>
+            <div class="slip">
+              <svg viewBox="0 0 252 320" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 0h252v53H0z" fill="#174c3a"/>
+                <path d="M18 73h216M18 235h216" stroke="currentColor" stroke-dasharray="4 3"/>
+                <g class="ticket-notes">
+                  <text x="18" y="35" fill="#fffdf3" font-weight="bold">TEAM NOTES</text>
+                  <text x="18" y="112">Copy figures</text>
+                  <text x="18" y="163">Check dates</text>
+                  <text x="18" y="214">Reformat</text>
+                  <text x="126" y="279" text-anchor="middle" font-style="italic" class="serif" font-size="28">Every week?</text>
+                  <path d="M49 291q83-9 148-4" stroke="#ae3c18" stroke-width="3" fill="none"/>
+                </g>
+                <g class="ticket-run">
+                  <text x="18" y="35" fill="#fffdf3" font-weight="bold">EVERY MONDAY</text>
+                  <path d="M210 18a11 11 0 1 1-5 8m5-14v8h-9" fill="none" stroke="#fffdf3" stroke-width="2.5"/>
+                  <path d="M19 106l6 6 13-15m-19 60 6 6 13-15m-19 60 6 6 13-15" stroke="currentColor" stroke-width="3.5" fill="none"/>
+                  <text x="52" y="112">Pull files</text>
+                  <text x="52" y="163">Check dates</text>
+                  <text x="52" y="214">Draft report</text>
+                  <path d="M13 250h226v43H13z" fill="#f7d17b"/>
+                  <text x="126" y="279" text-anchor="middle" font-weight="bold">Human review</text>
+                </g>
+                <g class="ticket-value">
+                  <text x="18" y="35" fill="#fffdf3" font-weight="bold">PILOT REVIEW</text>
+                  <text x="18" y="112">Repeat use</text>
+                  <text x="18" y="163">Prep time</text>
+                  <text x="18" y="214">Corrections</text>
+                  <path d="M201 94h19v19h-19zM201 145h19v19h-19zM201 196h19v19h-19z" stroke="currentColor" stroke-width="2" fill="none"/>
+                  <text x="126" y="279" text-anchor="middle" font-style="italic" class="serif" font-size="28">What’s next?</text>
+                </g>
+                <g class="ticket-guide">
+                  <text x="18" y="35" fill="#fffdf3" font-weight="bold">03 / SUPPORT</text>
+                  <text x="18" y="105" font-size="34" font-style="italic" class="serif">Office hours</text>
+                  <text x="18" y="143">Bring a draft.</text>
+                  <text x="18" y="179">Check a claim.</text>
+                  <text x="18" y="215">Ask the team.</text>
+                  <text x="126" y="279" text-anchor="middle" font-style="italic" class="serif" font-size="28">Every Friday</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="rail">
+          <a href="#unfold" class="unfold"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>Scroll to unfold</a>
+          <div class="caption"><span>Fig. 01</span> The weekly report <i></i> Illustrative</div>
+          <div class="steps">
+            <button aria-label="Previous scene"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button aria-label="Next scene"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="collection" tabindex="-1" aria-labelledby="collection-title">
+      <div class="collection-heading">
+        <div><p class="kicker">Illustrative examples</p><h2 id="collection-title">The <em>collection.</em></h2></div>
+        <p>From one weekly task to a rollout across teams.<br>These examples use fictional scenarios.</p>
+      </div>
+      <div class="objects">
+        <a href="#weekly-report">
+          <div class="slot" aria-hidden="true"></div>
+          <div class="label">01 / Reporting</div>
+          <h3>The weekly report</h3>
+          <p>What if Monday started with a draft you could check?</p>
+        </a>
+        <a href="#creative-brief">
+          <div class="slot" aria-hidden="true">
+            <div class="proofs">
+              <div class="proof red"><span>REV. 02</span></div>
+              <div class="proof colors"><i></i><i></i><i></i><i></i></div>
+              <div class="proof poster">
+                <svg viewBox="0 0 240 320">
+                  <rect width="240" height="320" fill="#fdf5df"/>
+                  <text class="micro" x="16" y="24">CREATIVE    /    STUDY 02</text>
+                  <circle cx="120" cy="136" r="100" fill="#d65a35"/>
+                  <path d="M16 232Q182 201 219 65v171H16z" fill="#5a2940"/>
+                  <path d="M15 236Q56 66 181 36L70 236Z" fill="url(#stripes)" color="#ffe9ce"/>
+                  <text x="14" y="295" font-size="60" class="serif" font-style="italic">Shape.</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="label">02 / Coming soon</div>
+          <h3>The creative brief</h3>
+          <p>Whose feedback changes the brief?</p>
+        </a>
+        <a href="#adoption">
+          <div class="slot" aria-hidden="true">
+            <div class="manual">
+              <div class="tabs"></div>
+              <div class="cover">
+                <svg viewBox="0 0 240 315">
+                  <text x="30" y="36" class="micro">TEAM MAP  /  03</text>
+                  <text x="28" y="84" font-size="37" class="serif">One goal.</text>
+                  <text x="28" y="122" font-size="33" class="serif">Seven teams.</text>
+                  <path d="M125 178v22H56v27m69-27v27m0-27h69v27M56 248v19m69-19v19m69-19v19" stroke="#e9e1c8" stroke-width="2" fill="none"/>
+                  <rect x="96" y="152" width="58" height="30" fill="#ffcf70"/>
+                  <path d="M35 227h42v21H35zM104 227h42v21h-42zM173 227h42v21h-42zM35 267h42v21H35zM104 267h42v21h-42zM173 267h42v21h-42z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="label">03 / Organizational alignment</div>
+          <h3>The rollout decision</h3>
+          <p>How do seven teams agree on one launch?</p>
+        </a>
+      </div>
+      <footer><a href="#scale">Revisit the launch</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="#top">Back to top</a></footer>
+    </section>
+  </main>
+  <dialog id="weekly-report" aria-labelledby="report-title">
+    <p class="kicker">01 / Illustrative workflow</p>
+    <h2 id="report-title">The weekly report</h2>
+    <p class="question">What if Monday started with a draft you could check?</p>
+    <p>An illustrative workflow with fictional campaign data. Here’s one way we’d take it from a spreadsheet to a reporting system.</p>
+    <div class="comparison">
+      <figure><figcaption>Before</figcaption></figure>
+      <figure><figcaption>Proposed</figcaption></figure>
+    </div>
+    <h3>Pull the work apart</h3>
+    <p>Every Monday an analyst combines an emailed spreadsheet, a dashboard export and a manager’s notes from chat. Traffic looks up. But one file includes part of today and the other ends on Sunday. The team is debating a spike that may disappear when the dates match.</p>
+    <h3>Decide what should change</h3>
+    <p>We sit with the analyst as they rebuild last week’s report. Then we ask the manager which numbers shaped a decision. Together we mark each handoff and ask, “Which parts need human judgment?” A rule can check the dates. Explaining a jump in traffic takes someone who knows the campaign.</p>
+    <h3>Automate the routines</h3>
+    <p>One possible setup uses Power Automate to collect attachments and pull campaign data through an API. A scheduled job loads both into a restricted PostgreSQL database. SQL checks catch duplicates, missing files and mismatched dates. A failed check pauses the run and alerts the analyst.</p>
+    <p>Once the numbers agree, an approved AI assistant drafts a summary with links to the source figures. The analyst checks the claims and adds context. A manager approves the release to a Power BI dashboard. We’d test permissions, retries and the approval log before going live.</p>
+    <h3>Prove the value</h3>
+    <p>We compare the pilot with the old process, step by step. We time the work, count corrections and ask who came back the following week. Each result changes the advice we give.</p>
+    <dl>
+      <dt>Automate the predictable steps</dt>
+      <dd>Compare import errors and time spent fixing dates. If the same check works across regions, build it into the shared data pipeline.</dd>
+      <dt>Test where AI helps</dt>
+      <dd>Compare writing time with review and correction time. If rewriting a draft takes longer, limit the assistant to flagging unusual figures for the analyst.</dd>
+      <dt>Keep people in charge</dt>
+      <dd>If approval takes days, find out who can act on the numbers. Give that person the evidence and the authority to sign off.</dd>
+      <dt>Look across the whole workflow</dt>
+      <dd>If every region rebuilds the same view, test a filter in the existing product. If teams also assign actions and track follow-up in separate systems, compare a shared app with changing the process itself. We bring Product and Finance the costs and trade-offs before recommending a build.</dd>
+    </dl>
+    <h3>Scale to the masses</h3>
+    <p>We plan the launch with the people who piloted it. An analyst shows the team how the new workflow catches the date mismatch before Monday’s meeting. The invitation lets colleagues request access and book a hands-on lab.</p>
+    <p>Analysts practice tracing a claim to its source. Managers rehearse sending a draft back. We turn questions from office hours into short lessons, then check whether teams can run next week’s report on their own.</p>
+    <a class="read" href="#adoption">Explore the rollout decision →</a>
+  </dialog>
+  <dialog id="creative-brief" aria-labelledby="brief-title">
+    <p class="kicker">02 / Illustrative placeholder</p>
+    <h2 id="brief-title">The creative brief</h2>
+    <p class="question">Whose feedback changes the brief?</p>
+    <p>Imagine two reviewers asking for different audiences. A tool could group their comments by theme and link back to both originals. It should leave that disagreement visible.</p>
+    <h3>The human decision</h3>
+    <p>The creative lead checks the campaign goal, agrees on the audience with the project owner and records why the brief changed.</p>
+  </dialog>
+  <dialog id="adoption" aria-labelledby="adoption-title">
+    <p class="kicker">03 / Illustrative rollout</p>
+    <h2 id="adoption-title">The rollout decision</h2>
+    <div class="rollout">
+      <div class="map-panel">
+        <div class="blueprint" data-step="0" aria-hidden="true">
+          <svg viewBox="0 0 360 300" preserveAspectRatio="none">
+            <path class="broken" d="M55 55v60M96 50h39m90 0h57M305 55v52M51 170v85h48m170-3h29v-60"/>
+            <path class="joined" d="M55 50v42h250V50M180 50v153M60 150h240M110 250v-47h140v47"/>
+            <path class="handoff" d="M55 50v42h125v58h125M180 150v53h-70v47"/>
+          </svg>
+          <span>IT</span><span>Security</span><span>Product</span>
+          <span>Finance</span><span>Operations</span>
+          <span>Media<br>Creative / PR</span><span>Executives</span>
+          <strong>Launch<br>Friday</strong>
+        </div>
+        <div class="map-controls">
+          <button aria-label="Previous rollout step" disabled>←</button>
+          <output aria-live="polite">01 / 05 · Silos</output>
+          <button aria-label="Next rollout step">→</button>
+        </div>
+      </div>
+      <div class="decisions">
+        <section data-label="Silos">
+          <p class="label">01 / Find the disconnect</p>
+          <h3>Seven teams. <em>Which file is final?</em></h3>
+          <p>A campaign is due Friday. Creative approved one version in chat. Media scheduled another. PR is waiting on an email. An executive asks whether a new approval tool would fix it.</p>
+          <p>We start with a short conversation with each lead. What do you need by Friday? Who has it? How do you know it’s ready? Tracing one asset shows where approval gets lost between teams.</p>
+        </section>
+        <section data-label="One goal">
+          <p class="label">02 / Align the leads</p>
+          <h3>Launch Friday with <em>approved work.</em></h3>
+          <p>We put one goal on the table and give each lead a decision that moves it forward.</p>
+          <dl>
+            <dt>Executives</dt><dd>Set the deadline and name who can delay launch.</dd>
+            <dt>Media, Creative and PR</dt><dd>Creative signs off on a version. Media and PR confirm that same version is scheduled.</dd>
+            <dt>Operations</dt><dd>Own the release checklist and escalate missing approvals.</dd>
+            <dt>IT</dt><dd>Connect the asset library to the tools teams already use.</dd>
+            <dt>Security</dt><dd>Define who can share files with outside partners and how to record access.</dd>
+            <dt>Product</dt><dd>Check whether the current platform can tie approval to an exact version.</dd>
+            <dt>Finance</dt><dd>Compare the cost of delays with the cost of licenses and support.</dd>
+          </dl>
+        </section>
+        <section data-label="Handoffs">
+          <p class="label">03 / Test the handoff</p>
+          <h3>Follow one <em>late edit.</em></h3>
+          <p>We ask Creative to change a line after approval. Does the old link still say “ready”? Can Operations stop the release? Does the change reach both Media and PR?</p>
+          <p>We test the existing platform first. A version lock might solve the problem. If the scheduling tool can’t see it, IT and Product test an automated hold and notify the owner. Only the lead can clear the hold.</p>
+        </section>
+        <section data-label="Evidence">
+          <p class="label">04 / Prove the value</p>
+          <h3>What earns a <em>wider rollout?</em></h3>
+          <p>One team pilots the change. We compare approval time, missed updates and wrong versions with earlier launches. We check which roles use it again, where they switch back to chat and why.</p>
+          <p>Finance gets the cost per launch. Product gets the missing features. If access is the bottleneck, IT and Security can simplify permissions. If several markets still need the same workaround, we compare building a shared feature with buying a new tool.</p>
+        </section>
+        <section data-label="Launch">
+          <p class="label">05 / Scale to the masses</p>
+          <h3>Let the team <em>launch it.</em></h3>
+          <p>We build a campaign around the moment everyone knows. A last-minute edit comes in. In a live demo the pilot team shows exactly who hears about it and what stops the wrong file going out.</p>
+          <p>Regional leads invite colleagues to practice their part in a simulated launch. We build training by role, coach local trainers and bring questions back to Product. The next launch tells us where the process still needs work.</p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="about" aria-labelledby="about-title">
+    <p class="kicker">About HVCG</p>
+    <h2 id="about-title">Hudson Valley Consulting Group</h2>
+    <p>Hudson Valley Consulting Group is an independent business and technology consulting practice in New York’s Hudson Valley. Our president, Charlie Dickerson, leads a team with decades of experience in marketing, account management and technology enablement.</p>
+    <h3>Accounts, contracts and partners</h3>
+    <p>We help teams clarify what a client needs, compare partners and make sure everyone understands what the contract commits them to deliver.</p>
+    <h3>Workflows, software and training</h3>
+    <p>We help teams choose where AI and automation fit, take prototypes into production and teach people how to use what we build together. In larger organizations, we bring the people doing the work together with the people funding and supporting it.</p>
+    <a class="read" href="#contact">Talk with us →</a>
+  </dialog>
+  <dialog id="contact" aria-labelledby="contact-title">
+    <p class="kicker">Contact HVCG</p>
+    <h2 id="contact-title">Get in touch</h2>
+    <p>Tell us what you’re trying to get done and where the work gets stuck.</p>
+    <a class="read" href="mailto:contact@hvcg.us">contact@hvcg.us ↗</a>
+    <a class="read" href="/booking">Start an intake →</a>
+  </dialog>
+</div>
+</div>
+  <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
+  <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
+  <script type="module">
+    if (document.documentElement.classList.contains('app-route')) {
+      import('/src/main.tsx');
+    } else {
+      import('/src/work.js');
+    }
+  </script>
+</body>
 </html>
