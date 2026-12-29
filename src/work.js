@@ -39,7 +39,7 @@ const assessed = [
 const origins = sheetAngles.map(angle => [0, 0, angle, 1]);
 const poses = [origins, separated, deciding, automated, assessed, teaching, aligned];
 const last = poses.length - 1;
-// One scene per ordinary page scroll, with extra reading room after the guides open.
+// One scene per ordinary page scroll, with extra reading room for the launch.
 const stride = 90;
 const hold = 50;
 const rollout = last - 1;
@@ -181,6 +181,56 @@ document.querySelector('.explore').onclick = e => {
 };
 measure();
 
+// A direct link can land before the dynamic module sizes the scroll journey.
+if (location.hash === '#scale' || location.hash === '#collection') {
+  document.querySelector(location.hash).scrollIntoView();
+} else if (location.hash === '#unfold' && !still.matches) {
+  window.scrollTo(0, sceneTop(1));
+}
+
+// Keep the map and the controls tied to the section the reader can see.
+const decision = document.querySelector('#adoption');
+const blueprint = decision.querySelector('.blueprint');
+const panel = decision.querySelector('.map-panel');
+const sections = [...decision.querySelectorAll('.decisions section')];
+const [back, forward] = decision.querySelectorAll('.map-controls button');
+const status = decision.querySelector('output');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function readingLine() {
+  const top = decision.querySelector('.kicker').getBoundingClientRect().bottom;
+  return top + (getComputedStyle(panel.parentElement).display === 'block' &&
+    getComputedStyle(panel).position === 'sticky' ? panel.offsetHeight : 0);
+}
+
+function updateMap() {
+  if (!decision.open) return;
+  const line = readingLine() + 55;
+  let index = 0;
+  sections.forEach((section, i) => {
+    if (section.getBoundingClientRect().top <= line) index = i;
+  });
+  if (Number(blueprint.dataset.step) === index) return;
+  blueprint.dataset.step = index;
+  back.disabled = index === 0;
+  forward.disabled = index === sections.length - 1;
+  status.textContent = '0' + (index + 1) + ' / 0' + sections.length + ' · ' + sections[index].dataset.label;
+}
+
+function goToDecision(direction) {
+  const section = sections[Number(blueprint.dataset.step) + direction];
+  if (!section) return;
+  decision.scrollBy({
+    top: section.getBoundingClientRect().top - readingLine() - 12,
+    behavior: motion.matches ? 'instant' : 'smooth'
+  });
+}
+
+back.onclick = () => goToDecision(-1);
+forward.onclick = () => goToDecision(1);
+decision.addEventListener('scroll', updateMap, {passive:true});
+window.addEventListener('resize', updateMap);
+
 // Native dialogs retain keyboard focus and history links work in the offline preview too.
 const dialogs = [...document.querySelectorAll('dialog')];
 function closePage() {
@@ -211,12 +261,19 @@ for (const dialog of dialogs) {
     link.onclick = e => {
       if (e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return;
       e.preventDefault();
-      history.pushState({fromCollection:true}, '', link.hash);
+      if (link.closest('dialog')) {
+        history.replaceState(history.state, '', link.hash);
+      } else {
+        history.pushState({fromCollection:true}, '', link.hash);
+      }
       syncPage();
     };
   });
 }
 function syncPage() {
+  for (const dialog of dialogs) {
+    if (dialog.open && location.hash !== '#' + dialog.id) dialog.close();
+  }
   for (const dialog of dialogs) {
     if (location.hash === '#' + dialog.id && !dialog.open) {
       dialog.querySelectorAll('figure').forEach((figure, i) => {
@@ -224,7 +281,8 @@ function syncPage() {
       });
       dialog.showModal();
       dialog.scrollTop = 0;
-    } else if (dialog.open && location.hash !== '#' + dialog.id) dialog.close();
+      if (dialog === decision) updateMap();
+    }
   }
 }
 window.addEventListener('hashchange', syncPage);
