@@ -37,7 +37,10 @@ const assessed = [
   [-7, -2, -7, .95], [-22, 4, -4, .85]
 ];
 const origins = sheetAngles.map(angle => [0, 0, angle, 1]);
-const poses = [origins, separated, deciding, automated, assessed, teaching, aligned];
+// Start with the note on the left so the handoff labels stay legible.
+const handoff = [...origins.slice(0, -1), [-32, 6, -8, 1]];
+const poses = [handoff, origins, separated, deciding, automated, assessed, teaching, aligned];
+const reportStart = poses.indexOf(origins);
 const last = poses.length - 1;
 // One scene per ordinary page scroll, with extra reading room for the launch.
 const stride = 90;
@@ -65,7 +68,11 @@ function ease(t) {
 }
 
 // The same timeline drives both the scrolling object and the still illustrations.
-function annotate(el, step) {
+function annotate(el, scene) {
+  // Keep report-specific timings relative to "Work, Recomposed".
+  const step = scene - reportStart;
+  el.style.setProperty('--routing', 1 - ease(scene / .64));
+  el.style.setProperty('--mismatch', ease((step + .6) / .52) * (1 - ease(step / .55)));
   const reveal = start => ease((step - start) / .35);
   el.style.setProperty('--dates', reveal(.42) * (1 - reveal(2.61)));
   el.style.setProperty('--fixed', reveal(2.15));
@@ -104,6 +111,8 @@ function measure() {
   const anchorParent = still.matches ? chapters[rollout] : journey;
   if (scaleAnchor.parentElement !== anchorParent) anchorParent.prepend(scaleAnchor);
   if (still.matches) {
+    stage.style.removeProperty('--lift');
+    document.body.classList.remove('at-start', 'dark-rail');
     if (!slot.firstChild) {
       slot.append(printView(aligned));
       chapters.slice(1).forEach((el,i) => el.querySelector('.kicker').after(printView(poses[i+1])));
@@ -133,7 +142,12 @@ function draw() {
   const local = step - beat;
   const reveal = step - (last - 1);
   const pull = ease(reveal);
-  const zoom = mix(1 - .16 * (ease(step) - ease(step - 2.55)), ratio, pull);
+  const lift = ease((step / reportStart - .18) / .64);
+  stage.style.setProperty('--lift', lift);
+  document.body.classList.toggle('at-start', lift < .88);
+  document.body.classList.toggle('dark-rail', lift < .09);
+  const progress = step - reportStart;
+  const zoom = mix(1 - .16 * (ease(progress) - ease(progress - 2.55)), ratio, pull);
   art.style.transform = `translate(${dx * pull}px,${dy * pull}px) scale(${zoom})`;
   annotate(report, step);
   sheets.forEach((sheet, i) => {
@@ -144,13 +158,15 @@ function draw() {
   const scene = Math.round(step);
   chapters.forEach((el, i) => {
     const active = i === scene && reveal < .25;
-    if (el.style.opacity === (active ? '1' : '0')) return;
-    el.style.opacity = active ? '1' : '0';
-    el.style.visibility = active ? 'visible' : 'hidden';
-    el.inert = !active;
+    // Both layers participate in the wipe. Only the active one accepts focus.
+    const shown = active || (i <= reportStart && step < reportStart);
+    if (el.inert !== !active) el.inert = !active;
+    if (el.style.opacity === (shown ? '1' : '0')) return;
+    el.style.opacity = shown ? '1' : '0';
+    el.style.visibility = shown ? 'visible' : 'hidden';
   });
   previous.disabled = scene === 0;
-  unfold.href = scene >= last - 1 ? '#collection' : '#unfold';
+  unfold.href = scene === 0 ? '#recomposed' : scene >= last - 1 ? '#collection' : '#unfold';
   rail.style.opacity = 1 - ease(reveal / .38);
   rail.inert = reveal > .35;
   collection.style.opacity = ease((reveal - .34) / .6);
@@ -174,18 +190,22 @@ window.addEventListener('scroll', () => {
 }, {passive:true});
 window.addEventListener('resize', measure);
 still.addEventListener('change', measure);
-document.querySelector('.explore').onclick = e => {
-  if (still.matches || e.ctrlKey || e.metaKey || e.shiftKey) return;
-  e.preventDefault();
-  changeScene(1);
-};
+for (const link of document.querySelectorAll('.explore, #recomposed .read')) {
+  link.onclick = e => {
+    if (still.matches || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    changeScene(1);
+  };
+}
 measure();
 
 // A direct link can land before the dynamic module sizes the scroll journey.
 if (location.hash === '#scale' || location.hash === '#collection') {
   document.querySelector(location.hash).scrollIntoView();
-} else if (location.hash === '#unfold' && !still.matches) {
-  window.scrollTo(0, sceneTop(1));
+} else if (['#recomposed', '#unfold'].includes(location.hash)) {
+  const target = document.querySelector(location.hash);
+  if (still.matches) target.scrollIntoView();
+  else window.scrollTo(0, sceneTop(chapters.indexOf(target)));
 }
 
 // Keep the map and the controls tied to the section the reader can see.
@@ -231,11 +251,26 @@ forward.onclick = () => goToDecision(1);
 decision.addEventListener('scroll', updateMap, {passive:true});
 window.addEventListener('resize', updateMap);
 
+// Let visitors review and send their own note in their email app.
+const note = document.querySelector('#brief');
+const draft = document.querySelector('#contact .draft');
+draft.addEventListener('click', event => {
+  if (!note.value.trim()) return;
+  event.preventDefault();
+  // Keep the visitor's note out of link URLs collected by page analytics.
+  window.location.href = draft.href + '&body=' + encodeURIComponent(note.value.trim());
+});
+
 // Native dialogs retain keyboard focus and history links work in the offline preview too.
 const dialogs = [...document.querySelectorAll('dialog')];
 function closePage() {
   if (history.state?.fromCollection) history.back();
-  else {
+  else if (location.hash === '#contact' || location.hash === '#about') {
+    history.replaceState(null, '', '#top');
+    syncPage();
+    document.querySelector('.brand').focus();
+    window.scrollTo(0, 0);
+  } else {
     history.replaceState(null, '', '#collection');
     syncPage();
     collection.scrollIntoView();

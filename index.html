@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f4ec">
   <title>Hudson Valley Consulting Group | Business &amp; Technology Consulting</title>
-  <meta name="description" content="HVCG helps teams manage accounts, contracts and partners, improve workflows, put AI and automation to work, and train people to use new tools.">
+  <meta name="description" content="Hudson Valley Consulting Group helps agencies and large companies use AI and automation to improve handoffs, from client approvals to weekly reporting.">
   <link rel="canonical" href="https://hudsonvalleycg.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hudsonvalleycg.com/">
   <meta property="og:title" content="Hudson Valley Consulting Group | Business &amp; Technology Consulting">
-  <meta property="og:description" content="HVCG helps teams manage accounts, contracts and partners, improve workflows, put AI and automation to work, and train people to use new tools.">
+  <meta property="og:description" content="Hudson Valley Consulting Group helps agencies and large companies use AI and automation to improve handoffs, from client approvals to weekly reporting.">
   <meta property="og:image" content="https://hudsonvalleycg.com/recomposed/home.jpg">
-  <meta property="og:image:alt" content="Work, Recomposed. A weekly report layered over a printout and a note to check the dates.">
+  <meta property="og:image:alt" content="We close the gaps between teams. A weekly report passes from Analytics to Accounts to a director.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@hudsonvalleycg">
   <meta name="twitter:title" content="Hudson Valley Consulting Group | Business &amp; Technology Consulting">
-  <meta name="twitter:description" content="HVCG helps teams manage accounts, contracts and partners, improve workflows, put AI and automation to work, and train people to use new tools.">
+  <meta name="twitter:description" content="Hudson Valley Consulting Group helps agencies and large companies use AI and automation to improve handoffs, from client approvals to weekly reporting.">
   <meta name="twitter:image" content="https://hudsonvalleycg.com/recomposed/home.jpg">
   <script type="application/ld+json">
     {
@@ -26,7 +26,7 @@
       "alternateName": "HVCG",
       "url": "https://hudsonvalleycg.com/",
       "email": "contact@hvcg.us",
-      "description": "HVCG helps teams manage accounts, contracts and partners, improve workflows, put AI and automation to work, and train people to use new tools."
+      "description": "Hudson Valley Consulting Group helps agencies and large companies use AI and automation to improve handoffs, from client approvals to weekly reporting."
     }
   </script>
   <link id="home-style" rel="stylesheet" href="/recomposed/work.css">
@@ -34,6 +34,10 @@
     // The Vite dev server can resolve directory URLs through its SPA fallback.
     if (['/recomposed', '/recomposed/'].includes(location.pathname)) {
       history.replaceState(null, '', '/' + location.search + location.hash);
+    }
+    // Preserve campaign parameters from existing booking links.
+    if (['/booking', '/booking/'].includes(location.pathname)) {
+      history.replaceState(null, '', '/' + location.search + '#contact');
     }
     // Vite also serves this document for React Router deep links.
     if (!['/', '/index.html'].includes(location.pathname)) {
@@ -82,7 +86,7 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/favicon.png" />
 </head>
-<body id="top">
+<body id="top" class="at-start dark-rail">
 <div id="root">
 <div id="homepage">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -122,15 +126,21 @@
       <div class="stage">
         <div class="opening">
           <p class="kicker">Business &amp; technology consulting</p>
-          <h1>Work,<br><em>Recomposed<span>.</span></em></h1>
-          <p class="intro">We help teams manage accounts, review contracts and choose partners. We also simplify workflows, automate routine tasks and teach people to use AI.</p>
-          <a class="explore" href="#unfold">See how it works <svg aria-hidden="true" class="arrow"><use href="#arrow"/></svg></a>
+          <h1>We close the gaps<br><em>between teams.</em></h1>
+          <p class="intro">We help agencies and large companies use AI to pull decisions from emails, flag missing details and draft a clear handoff for the next team.</p>
+          <a class="explore" href="#recomposed">See it in a weekly report <svg aria-hidden="true" class="arrow"><use href="#arrow"/></svg></a>
         </div>
         <div class="story">
+          <section id="recomposed" tabindex="-1">
+            <p class="kicker">01 &nbsp; / &nbsp; Illustrative workflow</p>
+            <h2>Work, <em>Recomposed<span>.</span></em></h2>
+            <p class="intro">Analytics has the numbers. The account team knows what changed. A director needs both by noon. This week, two files tell different stories.</p>
+            <a class="read" href="#unfold">Follow the report <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </section>
           <section id="unfold" tabindex="-1">
             <p class="kicker">Illustrative report &nbsp; / &nbsp; Workflow</p>
             <h2>Pull the work <em>apart.</em></h2>
-            <p class="intro">Every Monday, an analyst chases down an email, a dashboard export and a manager’s notes in chat. This week, the dates don’t match.</p>
+            <p class="intro">The spreadsheet ends on Sunday. The dashboard includes Monday morning. Before AI drafts a word, the team needs to agree on which dates count.</p>
           </section>
           <section>
             <p class="kicker">Illustrative report &nbsp; / &nbsp; Team walkthrough</p>
@@ -320,10 +330,20 @@
                 </g>
               </svg>
             </div>
+            <div class="routing">
+              <svg viewBox="0 0 500 500">
+                <path d="M432 102Q488 111 461 173m-7-18 6 19 14-14M454 226q-2 35-43 58l7-18m-7 18 20 1" fill="none" stroke="#b9481e" stroke-linecap="round" stroke-width="2.8"/>
+              </svg>
+              <span>01 &nbsp; Analytics</span><span>02 &nbsp; Accounts</span><span>03 &nbsp; Director</span>
+            </div>
+            <div class="mismatch">
+              <span>Spreadsheet<em>Mon – Sun</em></span>
+              <span>Dashboard<em>Mon – Today</em></span>
+            </div>
           </div>
         </div>
         <div class="rail">
-          <a href="#unfold" class="unfold"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>Scroll to unfold</a>
+          <a href="#recomposed" class="unfold"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>Scroll to unfold</a>
           <div class="caption"><span>Fig. 01</span> The weekly report <i></i> Illustrative</div>
           <div class="steps">
             <button aria-label="Previous scene"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -505,11 +525,20 @@
     <a class="read" href="#contact">Talk with us →</a>
   </dialog>
   <dialog id="contact" aria-labelledby="contact-title">
-    <p class="kicker">Contact HVCG</p>
-    <h2 id="contact-title">Get in touch</h2>
-    <p>Tell us what you’re trying to get done and where the work gets stuck.</p>
-    <a class="read" href="mailto:contact@hvcg.us">contact@hvcg.us ↗</a>
-    <a class="read" href="/booking">Start an intake →</a>
+    <p class="kicker">Talk with HVCG</p>
+    <h2 id="contact-title">Where can AI add <em>the most value?</em></h2>
+    <p>Bring one workflow your team wants to improve. We’ll talk through where AI could help, what people should decide and how to measure the difference.</p>
+    <div class="booking">
+      <a class="schedule" href="https://calendly.com/charliedickerson/30min" target="_blank" rel="noopener noreferrer">Book a 30-minute call <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <small>Opens Calendly</small>
+    </div>
+    <div class="briefpaper">
+      <label for="brief">Prefer to write?</label>
+      <p id="brief-question">Which task would you change, and why?</p>
+      <textarea id="brief" aria-describedby="brief-question brief-note" rows="3" maxlength="600" placeholder="Every Monday, three teams spend hours reconciling the same report…"></textarea>
+      <div class="emailrow"><a class="read draft" href="mailto:contact@hvcg.us?subject=Working%20with%20HVCG">Open email draft <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a><span>contact@hvcg.us</span></div>
+      <small id="brief-note">Review and send in your email app. Leave out confidential details.</small>
+    </div>
   </dialog>
 </div>
 </div>

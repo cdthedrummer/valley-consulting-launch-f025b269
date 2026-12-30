@@ -14,7 +14,6 @@ import ProtectedRoute from "./components/ProtectedRoute";
 const Work = lazy(() => import("./pages/Work"));
 const Services = lazy(() => import("./pages/Services"));
 const Approach = lazy(() => import("./pages/Approach"));
-const Booking = lazy(() => import("./pages/Booking"));
 
 // Legal & utility pages
 const Privacy = lazy(() => import("./pages/Privacy"));
@@ -64,7 +63,7 @@ function App() {
                     <Route path="/work" element={<Work />} />
                     <Route path="/services" element={<Services />} />
                     <Route path="/approach" element={<Approach />} />
-                    <Route path="/booking" element={<Booking />} />
+                    <Route path="/booking" element={<Navigate to="/#contact" replace />} />
                     
                     {/* Redirects for old routes */}
                     <Route path="/about" element={<Navigate to="/approach" replace />} />
